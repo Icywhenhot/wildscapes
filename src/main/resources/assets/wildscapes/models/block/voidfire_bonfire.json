@@ -1,0 +1,7 @@
+{
+  "parent": "wildscapes:block/soul_bonfire",
+  "textures": {
+    "fire": "wildscapes:block/voidfire_campfire_fire",
+    "embers": "wildscapes:block/voidfire_bonfire_embers"
+  }
+}

@@ -24,6 +24,7 @@ public class SoulTrailParticle extends SingleQuadParticle {
     private final Vec3 peak;
     private final Vec3 to;
     private final Vec3 sway;
+    private final Vec3 twist;
     private final float waves;
     private final float phase;
     private Vec3 heading = new Vec3(0.0, 1.0, 0.0);
@@ -32,8 +33,9 @@ public class SoulTrailParticle extends SingleQuadParticle {
         super(level, x, y, z, sprites.get(0, 1));
         this.sprites = sprites;
         this.from = new Vec3(x, y, z);
-        this.peak = from.add((random.nextDouble() - 0.5) * 0.3, 0.7 + random.nextDouble() * 0.4,
-                (random.nextDouble() - 0.5) * 0.3);
+        double angle = random.nextDouble() * Mth.TWO_PI;
+        double radius = 0.55 + random.nextDouble() * 0.85;
+        this.peak = from.add(Math.cos(angle) * radius, 0.4 + random.nextDouble() * 1.3, Math.sin(angle) * radius);
         this.to = options.target();
         this.lifetime = Math.max(RISE + 5, options.duration());
         this.hasPhysics = false;
@@ -49,7 +51,7 @@ public class SoulTrailParticle extends SingleQuadParticle {
         double spin = random.nextDouble() * Math.PI;
         double amp = 0.5 + random.nextDouble() * 0.4;
         this.sway = side.scale(Math.cos(spin) * amp).add(lift.scale(Math.sin(spin) * amp));
-        setSprite(sprites.get(0, 4));
+        this.twist = dir.cross(sway);
     }
 
     @Override
@@ -65,12 +67,17 @@ public class SoulTrailParticle extends SingleQuadParticle {
     private Vec3 at(float age) {
         if (age <= RISE) {
             float t = age / RISE;
-            return from.lerp(peak, 1.0 - (1.0 - t) * (1.0 - t));
+            return from.lerp(peak, 1.0 - Math.pow(1.0 - t, 3));
         }
         float t = Math.min(1.0F, (age - RISE) / (lifetime - RISE));
         float eased = t * t * (3.0F - 2.0F * t);
-        double wave = Math.sin(t * Mth.TWO_PI * waves + phase) * Math.sin(t * Math.PI);
-        return peak.lerp(to, eased).add(sway.scale(wave));
+        double angle = t * Mth.TWO_PI * waves + phase;
+        double envelope = Math.sin(t * Math.PI);
+        double arc = Math.min(3.0, peak.distanceTo(to) * 0.16);
+        return peak.lerp(to, eased)
+                .add(0, arc * envelope * envelope, 0)
+                .add(sway.scale(Math.cos(angle) * envelope))
+                .add(twist.scale(Math.sin(angle) * envelope));
     }
 
     @Override

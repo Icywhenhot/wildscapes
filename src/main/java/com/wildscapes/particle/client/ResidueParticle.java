@@ -1,5 +1,6 @@
 package com.wildscapes.particle.client;
 
+import com.wildscapes.particle.WildscapesParticles;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -12,6 +13,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 public class ResidueParticle extends SingleQuadParticle {
     private final SpriteSet sprites;
     private final int frames;
+    private boolean glowing;
 
     protected ResidueParticle(ClientLevel level, double x, double y, double z, double xd, double yd, double zd,
             SpriteSet sprites, int life, float size, float drag, float lift) {
@@ -40,6 +42,11 @@ public class ResidueParticle extends SingleQuadParticle {
             }
         }
         return n;
+    }
+
+    @Override
+    public int getLightCoords(float partialTick) {
+        return glowing ? 0xF000F0 : super.getLightCoords(partialTick);
     }
 
     private void frame() {
@@ -79,7 +86,12 @@ public class ResidueParticle extends SingleQuadParticle {
         @Override
         public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z,
                 double xd, double yd, double zd, RandomSource random) {
-            return new ResidueParticle(level, x, y, z, xd, yd, zd, sprites, life, size, drag, lift);
+            var particle = new ResidueParticle(level, x, y, z, xd, yd, zd, sprites, life, size, drag, lift);
+            particle.glowing = type == WildscapesParticles.EMPOWERED_SOUL || type == WildscapesParticles.EMPOWERED_WISP
+                    || type == WildscapesParticles.EMPOWERED_RING || type == WildscapesParticles.SOUL_MOTE
+                    || type == WildscapesParticles.CAULDRON_SWIRL || type == WildscapesParticles.CAULDRON_REWARD
+                    || type == WildscapesParticles.LOST_SOUL || type == WildscapesParticles.SOUL_HARVEST_SPARK;
+            return particle;
         }
     }
 }

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "group": "bonfire",
+  "key": {
+    "N": "minecraft:iron_nugget",
+    "S": "minecraft:end_stone",
+    "I": "minecraft:iron_ingot"
+  },
+  "pattern": [
+    "N N",
+    "NSN",
+    "III"
+  ],
+  "result": {
+    "id": "wildscapes:voidfire_bonfire",
+    "count": 1
+  }
+}

@@ -178,6 +178,12 @@ public class CauldronOfSoulsBlockEntity extends BlockEntity {
             case ACTIVE -> 45.0F;
             case REWARDS -> 67.5F;
         };
+        if (target > 0 && level.getGameTime() % 4 == 0) {
+            double angle = level.getGameTime() * 0.19 + pos.asLong() % 31;
+            level.addParticle(WildscapesParticles.SOUL_VAPOR,
+                    pos.getX() + 0.5 + Math.cos(angle) * 0.22, pos.getY() + 1.0,
+                    pos.getZ() + 0.5 + Math.sin(angle) * 0.22, 0, 0, 0);
+        }
         be.lidO = be.lid;
         if (!be.lidSet) {
             be.lid = be.lidO = target;
@@ -511,9 +517,9 @@ public class CauldronOfSoulsBlockEntity extends BlockEntity {
         Vec3 to = center().add(0.0, 0.7, 0.0);
         int travel = 10 + Mth.clamp((int) (dead.position().distanceTo(to) * 1.65), 17, 66);
         server.sendParticles(new SoulTrailOptions(to, travel), dead.getX(), dead.getY(0.5), dead.getZ(),
-                empowered ? 10 : 4, 0.3, 0.4, 0.3, 0.0);
+                empowered ? 10 : 5, 0.07, 0.09, 0.07, 0.0);
         server.sendParticles(WildscapesParticles.SOUL_MOTE, dead.getX(), dead.getY(0.5), dead.getZ(),
-                empowered ? 8 : 3, 0.4, 0.5, 0.4, 0.02);
+                empowered ? 18 : 10, 0.08, 0.08, 0.08, 0.15);
         arrivals.add(travel);
         worth.add(worthOf(dead, empowered));
     }

@@ -1,0 +1,8 @@
+{
+  "render_type": "minecraft:cutout",
+  "parent": "minecraft:block/template_campfire",
+  "textures": {
+    "fire": "wildscapes:block/voidfire_campfire_fire",
+    "lit_log": "minecraft:block/campfire_log"
+  }
+}

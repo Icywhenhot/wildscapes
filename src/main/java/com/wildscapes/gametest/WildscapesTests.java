@@ -48,6 +48,7 @@ public final class WildscapesTests {
         register("gnashing_raises_fangs", SoulHarvestTests::gnashingRaisesFangs);
         register("cauldron_bottles_rise_and_hunt_players", SoulHarvestTests::cauldronBottlesRiseAndHuntPlayers);
         register("breaking_the_cauldron_removes_its_bottles", SoulHarvestTests::breakingTheCauldronRemovesItsBottles);
+        register("voidfire_on_end_stone", SoulHarvestTests::voidfireOnEndStone);
         register("incendiary_fire_spares_mobs", SoulHarvestTests::incendiaryFireSparesMobs);
         register("land_tree_grows_as_cypress", TreePlacementTests::landTreeGrowsAsCypress);
         register("no_vine_is_left_clinging_to_nothing", TreePlacementTests::noVineIsLeftClingingToNothing);

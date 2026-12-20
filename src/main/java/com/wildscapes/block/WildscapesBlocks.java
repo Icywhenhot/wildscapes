@@ -3,6 +3,13 @@ package com.wildscapes.block;
 import net.neoforged.neoforge.event.ModifyDefaultComponentsEvent;
 import net.neoforged.neoforge.event.BlockEntityTypeAddBlocksEvent;
 import com.wildscapes.item.WildscapesItems;
+import com.wildscapes.particle.WildscapesParticles;
+import net.minecraft.world.item.component.ItemContainerContents;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.TorchBlock;
+import net.minecraft.world.level.block.WallTorchBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.storage.loot.providers.number.floats.ContextFloatProviders;
 import net.minecraft.world.item.component.CookingFuel;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProvider;
@@ -246,6 +253,37 @@ public final class WildscapesBlocks {
                     .noOcclusion()
                     .ignitedByLava()));
 
+    public static final BonfireBlock VOIDFIRE_BONFIRE = register("voidfire_bonfire",
+            p -> new BonfireBlock(2.0F, p.mapColor(MapColor.COLOR_BROWN).strength(2.0F)
+                    .sound(SoundType.WOOD).lightLevel(state -> 10).noOcclusion().ignitedByLava()));
+
+    public static final VoidfireBlock VOIDFIRE = registerBlock("voidfire",
+            p -> new VoidfireBlock(p.mapColor(MapColor.COLOR_PURPLE).replaceable().noCollision()
+                    .instabreak().lightLevel(state -> 10).sound(SoundType.WOOL)
+                    .pushReaction(PushReaction.POPPED).noLootTable()));
+
+    public static final WallTorchBlock VOIDFIRE_WALL_TORCH = registerBlock("voidfire_wall_torch",
+            p -> new WallTorchBlock(WildscapesParticles.VOID_FLAME, torchProps(p)
+                    .overrideDescription("block.wildscapes.voidfire_torch")));
+
+    public static final TorchBlock VOIDFIRE_TORCH = register("voidfire_torch",
+            p -> new TorchBlock(WildscapesParticles.VOID_FLAME, torchProps(p)),
+            (block, p) -> new StandingAndWallBlockItem(block, VOIDFIRE_WALL_TORCH, Direction.DOWN, p));
+
+    public static final LanternBlock VOIDFIRE_LANTERN = register("voidfire_lantern",
+            p -> new LanternBlock(p.mapColor(MapColor.METAL).forceSolidOn().strength(3.5F)
+                    .sound(SoundType.LANTERN).lightLevel(state -> 10).noOcclusion().pushReaction(PushReaction.POPPED)));
+
+    public static final CampfireBlock VOIDFIRE_CAMPFIRE = register("voidfire_campfire",
+            p -> new CampfireBlock(false, 2, p.mapColor(MapColor.PODZOL).instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F).sound(SoundType.WOOD).lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 10 : 0)
+                    .noOcclusion().ignitedByLava()),
+            (block, p) -> new BlockItem(block, p.component(DataComponents.CONTAINER, ItemContainerContents.EMPTY)));
+
+    private static BlockBehaviour.Properties torchProps(BlockBehaviour.Properties p) {
+        return p.noCollision().instabreak().lightLevel(state -> 10).sound(SoundType.WOOD).pushReaction(PushReaction.POPPED);
+    }
+
     public static final CauldronOfSoulsBlock CAULDRON_OF_SOULS = register("cauldron_of_souls",
             properties -> new CauldronOfSoulsBlock(properties
                     .mapColor(MapColor.COLOR_PURPLE)
@@ -334,6 +372,7 @@ public final class WildscapesBlocks {
     }
 
     public static void addSignBlocks(BlockEntityTypeAddBlocksEvent event) {
+        event.modify(BlockEntityTypes.CAMPFIRE, VOIDFIRE_CAMPFIRE);
         event.modify(BlockEntityTypes.SIGN, CYPRESS_SIGN, CYPRESS_WALL_SIGN);
         event.modify(BlockEntityTypes.HANGING_SIGN, CYPRESS_HANGING_SIGN, CYPRESS_WALL_HANGING_SIGN);
         event.modify(BlockEntityTypes.SHELF, CYPRESS_SHELF);

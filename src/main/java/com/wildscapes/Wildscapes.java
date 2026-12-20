@@ -109,6 +109,10 @@ public class Wildscapes {
                         output.accept(WildscapesBlocks.LUMINOUS_MUSHROOM);
                         output.accept(WildscapesBlocks.BONFIRE);
                         output.accept(WildscapesBlocks.SOUL_BONFIRE);
+                        output.accept(WildscapesBlocks.VOIDFIRE_BONFIRE);
+                        output.accept(WildscapesBlocks.VOIDFIRE_TORCH);
+                        output.accept(WildscapesBlocks.VOIDFIRE_LANTERN);
+                        output.accept(WildscapesBlocks.VOIDFIRE_CAMPFIRE);
                         output.accept(WildscapesBlocks.CAULDRON_OF_SOULS);
                         output.accept(WildscapesBlocks.SUMMONING_BONFIRE);
                         output.accept(MudBrickBlocks.CHISELED_MUD_BRICKS);

@@ -2,5 +2,16 @@
   "sort": 3,
   "icon": {
     "item": "wildscapes:incendiary_bottle"
-  }
+  },
+  "recipe": [
+    "",
+    "",
+    "",
+    "minecraft:end_stone",
+    "minecraft:glass_bottle",
+    "",
+    "",
+    "",
+    ""
+  ]
 }

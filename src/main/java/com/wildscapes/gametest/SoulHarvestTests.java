@@ -30,7 +30,9 @@ import net.minecraft.world.entity.animal.pig.Pig;
 import net.minecraft.world.entity.monster.illager.Vindicator;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.projectile.EvokerFangs;
+import net.minecraft.world.level.block.BaseFireBlock;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.CampfireBlockEntity;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import io.netty.channel.embedded.EmbeddedChannel;
@@ -195,6 +197,22 @@ public final class SoulHarvestTests {
             level.getServer().getPlayerList().remove(player);
             helper.succeed();
         });
+    }
+
+    public static void voidfireOnEndStone(GameTestHelper helper) {
+        BlockPos pos = new BlockPos(10, 2, 10);
+        helper.setBlock(pos.below(), Blocks.END_STONE.defaultBlockState());
+        helper.setBlock(pos, BaseFireBlock.getState(helper.getLevel(), helper.absolutePos(pos)));
+        helper.assertBlockPresent(WildscapesBlocks.VOIDFIRE, pos);
+        helper.setBlock(pos.below(), Blocks.SOUL_SAND.defaultBlockState());
+        helper.assertBlockPresent(Blocks.AIR, pos);
+        helper.setBlock(pos, BaseFireBlock.getState(helper.getLevel(), helper.absolutePos(pos)));
+        helper.assertBlockPresent(Blocks.SOUL_FIRE, pos);
+        helper.setBlock(pos, WildscapesBlocks.VOIDFIRE_CAMPFIRE.defaultBlockState());
+        if (!(helper.getLevel().getBlockEntity(helper.absolutePos(pos)) instanceof CampfireBlockEntity)) {
+            helper.fail("missing campfire block entity");
+        }
+        helper.succeed();
     }
 
     public static void incendiaryFireSparesMobs(GameTestHelper helper) {

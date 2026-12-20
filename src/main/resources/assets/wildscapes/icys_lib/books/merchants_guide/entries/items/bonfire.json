@@ -3,7 +3,8 @@
   "icon": {
     "item": [
       "wildscapes:bonfire",
-      "wildscapes:soul_bonfire"
+      "wildscapes:soul_bonfire",
+      "wildscapes:voidfire_bonfire"
     ]
   },
   "recipe": [
@@ -13,7 +14,8 @@
     "minecraft:iron_nugget",
     [
       "minecraft:coal",
-      "minecraft:soul_sand"
+      "minecraft:soul_sand",
+      "minecraft:end_stone"
     ],
     "minecraft:iron_nugget",
     "minecraft:iron_ingot",

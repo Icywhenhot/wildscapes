@@ -29,6 +29,8 @@ import com.wildscapes.entity.client.WildscapesModelLayers;
 import com.wildscapes.particle.WildscapesParticles;
 import com.wildscapes.particle.client.BrewBubbleParticle;
 import com.wildscapes.particle.client.ResidueParticle;
+import com.wildscapes.particle.client.SoulVaporParticle;
+import net.minecraft.client.particle.FlameParticle;
 import com.wildscapes.particle.client.IngredientSteamParticle;
 import com.wildscapes.particle.client.SoulTrailParticle;
 import com.wildscapes.particle.client.MultiJumpParticle;
@@ -93,13 +95,15 @@ public final class WildscapesClient {
         event.registerEntityRenderer(WildscapesEntities.RESIDUE_CLOUD, NoopRenderer::new);
         event.registerEntityRenderer(WildscapesEntities.INCENDIARY_BOTTLE, ThrownItemRenderer::new);
 
-        event.registerEntityRenderer(EntityTypes.PILLAGER, SwampPillagerRenderer::new);
-        event.registerEntityRenderer(EntityTypes.VINDICATOR, SwampVindicatorRenderer::new);
-        event.registerEntityRenderer(EntityTypes.ILLUSIONER, RedesignedIllusionerRenderer::new);
-        event.registerEntityRenderer(EntityTypes.WITCH, RedesignedWitchRenderer::new);
-        event.registerEntityRenderer(EntityTypes.BOGGED, RedesignedBoggedRenderer::new);
-        event.registerEntityRenderer(EntityTypes.EVOKER, EmpoweredEvokerRenderer::new);
-        event.registerEntityRenderer(EntityTypes.SLIME, RedesignedSlimeRenderer::new);
+        if (WildscapesConfig.MOB_MODELS.get() != WildscapesConfig.MobModels.VANILLA) {
+            event.registerEntityRenderer(EntityTypes.PILLAGER, SwampPillagerRenderer::new);
+            event.registerEntityRenderer(EntityTypes.VINDICATOR, SwampVindicatorRenderer::new);
+            event.registerEntityRenderer(EntityTypes.ILLUSIONER, RedesignedIllusionerRenderer::new);
+            event.registerEntityRenderer(EntityTypes.WITCH, RedesignedWitchRenderer::new);
+            event.registerEntityRenderer(EntityTypes.BOGGED, RedesignedBoggedRenderer::new);
+            event.registerEntityRenderer(EntityTypes.EVOKER, EmpoweredEvokerRenderer::new);
+            event.registerEntityRenderer(EntityTypes.SLIME, RedesignedSlimeRenderer::new);
+        }
 
         event.registerBlockEntityRenderer(WildscapesBlockEntities.CAULDRON, CauldronRenderer::new);
         event.registerBlockEntityRenderer(WildscapesBlockEntities.CAULDRON_OF_SOULS, CauldronOfSoulsRenderer::new);
@@ -108,10 +112,13 @@ public final class WildscapesClient {
     }
 
     private static void registerParticleProviders(RegisterParticleProvidersEvent particles) {
+        particles.registerSpriteSet(WildscapesParticles.VOID_FLAME, FlameParticle.Provider::new);
+        particles.registerSpriteSet(WildscapesParticles.SOUL_VAPOR, SoulVaporParticle.Provider::new);
+        particles.registerSpriteSet(WildscapesParticles.SOUL_GLINT, SoulVaporParticle.Provider::new);
         particles.registerSpriteSet(WildscapesParticles.BREW_BUBBLE, BrewBubbleParticle.Provider::new);
         particles.registerSpriteSet(WildscapesParticles.INGREDIENT_STEAM, IngredientSteamParticle.Provider::new);
         particles.registerSpriteSet(WildscapesParticles.RESIDUE_SPLAT,
-                sprites -> new ResidueParticle.Provider(sprites, 11, 2.4F, 0.82F, 0.02F));
+                sprites -> new ResidueParticle.Provider(sprites, 15, 2.4F, 0.82F, 0.02F));
         particles.registerSpriteSet(WildscapesParticles.RESIDUE_WISP,
                 sprites -> new ResidueParticle.Provider(sprites, 18, 0.9F, 0.95F, 0.01F));
         particles.registerSpriteSet(WildscapesParticles.RESIDUE_SWIRL,

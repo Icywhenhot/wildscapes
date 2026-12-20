@@ -1,0 +1,7 @@
+{
+  "render_type": "minecraft:cutout",
+  "parent": "minecraft:block/template_torch",
+  "textures": {
+    "torch": "wildscapes:block/voidfire_torch"
+  }
+}

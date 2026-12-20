@@ -14,6 +14,15 @@ import net.minecraft.network.codec.StreamCodec;
 public final class WildscapesParticles {
     private WildscapesParticles() {}
 
+    public static final SimpleParticleType VOID_FLAME =
+            Registry.register(BuiltInRegistries.PARTICLE_TYPE, Wildscapes.id("void_flame"), new SimpleParticleType(false));
+
+    public static final SimpleParticleType SOUL_GLINT =
+            Registry.register(BuiltInRegistries.PARTICLE_TYPE, Wildscapes.id("soul_glint"), new SimpleParticleType(false));
+
+    public static final SimpleParticleType SOUL_VAPOR =
+            Registry.register(BuiltInRegistries.PARTICLE_TYPE, Wildscapes.id("soul_vapor"), new SimpleParticleType(false));
+
     public static final SimpleParticleType MULTI_JUMP =
             Registry.register(BuiltInRegistries.PARTICLE_TYPE, Wildscapes.id("multi_jump"), new SimpleParticleType(true));
 
