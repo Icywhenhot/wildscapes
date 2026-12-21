@@ -156,7 +156,7 @@ public final class SoulHarvestTests {
         boolean[] rose = {false};
         AABB area = new AABB(at).inflate(20);
         helper.onEachTick(() -> {
-            for (Mob mob : level.getEntitiesOfClass(Mob.class, area)) {
+            for (Mob mob : level.getEntitiesOfClass(Mob.class, area, m -> m.hasData(SoulHarvest.ORIGIN))) {
                 mob.setNoAi(true);
             }
             for (IncendiaryBottle bottle : level.getEntitiesOfClass(IncendiaryBottle.class, area, b -> b.cameFrom(at))) {

@@ -50,22 +50,20 @@ public final class WildscapesConfig {
 
     public static final Value<Boolean> SWAMP_FOG = flag("visuals", "swampFog", true);
     public static final Value<Double> SWAMP_FOG_STRENGTH = range("visuals", "swampFogStrength", 1.0, 0.0, 1.0);
-    public static final Value<MobModels> MOB_MODELS = new Value<>("visuals", "mobModels", MobModels.AUTO) {
-        @Override
-        MobModels read(JsonElement json) {
-            return MobModels.valueOf(json.getAsString().toUpperCase(Locale.ROOT));
-        }
+    public static final Value<MobModels> MOB_MODELS = choice("visuals", "mobModels", MobModels.AUTO);
 
-        @Override
-        JsonElement write(MobModels value) {
-            return new JsonPrimitive(value.name());
-        }
-    };
+    public static final Value<Cauldrons> CAULDRONS = choice("cauldron", "features", Cauldrons.AUTO);
 
     public enum MobModels {
         AUTO,
         REDESIGNED,
         VANILLA
+    }
+
+    public enum Cauldrons {
+        AUTO,
+        ON,
+        OFF
     }
 
     public static <T> T get(Value<T> value) {
@@ -112,6 +110,20 @@ public final class WildscapesConfig {
             @Override
             JsonElement write(Boolean value) {
                 return new JsonPrimitive(value);
+            }
+        };
+    }
+
+    private static <E extends Enum<E>> Value<E> choice(String section, String key, E def) {
+        return new Value<>(section, key, def) {
+            @Override
+            E read(JsonElement json) {
+                return Enum.valueOf(def.getDeclaringClass(), json.getAsString().toUpperCase(Locale.ROOT));
+            }
+
+            @Override
+            JsonElement write(E value) {
+                return new JsonPrimitive(value.name());
             }
         };
     }

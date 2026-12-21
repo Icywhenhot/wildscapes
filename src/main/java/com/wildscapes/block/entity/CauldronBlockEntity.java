@@ -6,6 +6,7 @@ import java.util.List;
 import org.jspecify.annotations.Nullable;
 
 import com.wildscapes.block.CauldronSoups;
+import com.wildscapes.block.CauldronSwap;
 import com.wildscapes.block.WildscapesCauldronBlock;
 import com.wildscapes.item.SoupContents;
 import com.wildscapes.item.WildscapesDataComponents;
@@ -169,7 +170,7 @@ public class CauldronBlockEntity extends BlockEntity {
     }
 
     private void tryRevert(Level level, BlockPos pos, boolean heat) {
-        if (heat) {
+        if (heat && CauldronSwap.enabled()) {
             return;
         }
         boolean plainWater = contents == Contents.WATER && dyeColor == -1;

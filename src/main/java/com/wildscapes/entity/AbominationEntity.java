@@ -447,7 +447,7 @@ public class AbominationEntity extends Monster implements GeoEntity {
                 WildscapesConfig.get(WildscapesConfig.POUNCE_DAMAGE).floatValue());
         Vec3 push = new Vec3(this.jumpVX, 0.0D, this.jumpVZ).normalize().scale(0.6D);
         target.push(push.x, 0.35D, push.z);
-        target.needsSync = true;
+        target.syncVelocity = true;
     }
 
     private void launch(@Nullable LivingEntity target) {
@@ -594,7 +594,7 @@ public class AbominationEntity extends Monster implements GeoEntity {
         Vec3 delta = want.subtract(target.position().add(0.0D, target.getBbHeight() * 0.5D, 0.0D));
         target.setDeltaMovement(delta.scale(0.8D));
         target.needsSync = true;
-        target.needsSync = true;
+        target.syncVelocity = true;
         target.fallDistance = 0.0F;
 
         if (ticks == TONGUE_GRAB) {

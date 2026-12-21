@@ -3,6 +3,7 @@ package com.wildscapes.block;
 import net.minecraft.util.Prediction;
 import java.util.function.Consumer;
 
+import com.wildscapes.WildscapesConfig;
 import com.wildscapes.block.entity.CauldronBlockEntity;
 
 import net.minecraft.core.BlockPos;
@@ -21,12 +22,21 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.neoforged.fml.ModList;
 
 public final class CauldronSwap {
     private CauldronSwap() {}
 
+    public static boolean enabled() {
+        return switch (WildscapesConfig.get(WildscapesConfig.CAULDRONS)) {
+            case ON -> true;
+            case OFF -> false;
+            case AUTO -> !ModList.get().isLoaded("amendments");
+        };
+    }
+
     public static void onPlace(Level level, BlockPos pos) {
-        if (level.isClientSide()) {
+        if (level.isClientSide() || !enabled()) {
             return;
         }
         BlockState placed = level.getBlockState(pos);
@@ -42,7 +52,7 @@ public final class CauldronSwap {
     }
 
     public static void onNeighborNotify(Level level, BlockPos pos) {
-        if (isHeatSource(level.getBlockState(pos))) {
+        if (enabled() && isHeatSource(level.getBlockState(pos))) {
             heatCauldronAbove(level, pos.above());
         }
     }
@@ -64,7 +74,7 @@ public final class CauldronSwap {
     }
 
     public static InteractionResult onRightClick(Player player, Level level, InteractionHand hand, BlockHitResult hit) {
-        if (player.isSpectator()) {
+        if (player.isSpectator() || !enabled()) {
             return InteractionResult.PASS;
         }
         BlockPos pos = hit.getBlockPos();

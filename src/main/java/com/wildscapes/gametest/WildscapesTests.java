@@ -26,6 +26,7 @@ public final class WildscapesTests {
         register("potion_forms_share_the_green_tint", GnashingTests::potionFormsShareTheGreenTint);
         register("structures_and_soul_harvest_give_common_gnashing_loot", GnashingTests::structuresAndSoulHarvestGiveCommonGnashingLoot);
         register("zombie_gets_mirage", IllusionerMirageTests::zombieGetsMirage);
+        register("cauldrons_follow_the_config", CauldronConfigTests::cauldronsFollowTheConfig);
         register("clone_cooldown_and_memory", IllusionerMirageTests::cloneCooldownAndMemory);
         register("mobs_lose_intangible_player", IntangibilityTests::mobsLoseIntangiblePlayer);
         register("necklace_wears_out_while_active", IntangibilityTests::necklaceWearsOutWhileActive);
@@ -35,6 +36,7 @@ public final class WildscapesTests {
         register("air_jumps_use_the_boots_and_reset_on_landing", JumpEnchantmentTests::airJumpsUseTheBootsAndResetOnLanding);
         register("powered_jump_charges_for_the_length_of_its_sound", JumpEnchantmentTests::poweredJumpChargesForTheLengthOfItsSound);
         register("jump_books_load_in_their_loot_pools", JumpEnchantmentTests::jumpBooksLoadInTheirLootPools);
+        register("anchored_hook_pulls_its_owner", MirelashTests::anchoredHookPullsItsOwner);
         register("bonemeal_grows_a_drape", MossCarpetTests::bonemealGrowsADrape);
         register("vanilla_carpet_is_handed_over", MossCarpetTests::vanillaCarpetIsHandedOver);
         register("pav_shrooms_share_an_item_and_drop_by_hand", MushroomTests::pavShroomsShareAnItemAndDropByHand);

@@ -6,6 +6,7 @@ import com.wildscapes.effect.WildscapesEffects;
 import net.minecraft.core.BlockPos;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.level.GameType;
@@ -46,6 +47,7 @@ public final class IllusionerMirageTests {
         second.setPermanentlyInvulnerable(true);
         first.setTarget(player);
         second.setTarget(player);
+        illusioner.getAttribute(Attributes.MOVEMENT_SPEED).setBaseValue(0.0);
         int[] casts = {-1, -1};
         helper.onEachTick(() -> {
             illusioner.setTarget(player);

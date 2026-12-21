@@ -15,7 +15,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.level.ChunkPos;
-import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.TrapDoorBlock;
 import net.minecraft.world.level.chunk.ChunkGenerator;
@@ -30,7 +29,7 @@ public class WitchCampTests {
     private static final String PLATFORM = "gametest/tree_platform";
 
     public static void campJoinsUp(GameTestHelper helper) {
-        ServerLevel level = helper.getLevel().getServer().getLevel(Level.NETHER);
+        ServerLevel level = helper.getLevel();
         for (int camp = 0; camp < 6; camp++) {
             StructureStart start = null;
             for (int i = 0; i < 40 && (start == null || !start.isValid()); i++) {

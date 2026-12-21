@@ -142,13 +142,16 @@ public class CauldronOfSoulsBlockEntity extends BlockEntity {
         if (here == null) {
             return null;
         }
+        CauldronOfSoulsBlockEntity closest = null;
+        double best = RADIUS * RADIUS;
         for (BlockPos pos : here) {
-            if (dead.distanceToSqr(Vec3.atCenterOf(pos)) <= RADIUS * RADIUS
-                    && level.getBlockEntity(pos) instanceof CauldronOfSoulsBlockEntity be && be.stage == Stage.RAID) {
-                return be;
+            double d = dead.distanceToSqr(Vec3.atCenterOf(pos));
+            if (d <= best && level.getBlockEntity(pos) instanceof CauldronOfSoulsBlockEntity be && be.stage == Stage.RAID) {
+                closest = be;
+                best = d;
             }
         }
-        return null;
+        return closest;
     }
 
     public static void tryStart(ServerLevel level, Player player) {

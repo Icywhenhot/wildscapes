@@ -25,9 +25,12 @@ public final class AbominationAnchorTests {
         Vec3 far = Vec3.atBottomCenterOf(helper.absolutePos(new BlockPos(20, 3, 20)));
         mob.teleportTo(far.x, far.y, far.z);
         Vec3 home = Vec3.atBottomCenterOf(anchor);
-        helper.succeedWhen(() -> helper.assertTrue(
-                mob.position().distanceTo(home) <= AbominationEntity.ANCHOR_RADIUS,
-                "still " + (int) mob.position().distanceTo(home) + " blocks from its anchor"));
+        helper.succeedWhen(() -> {
+            helper.assertTrue(mob.isAlive(), "it despawned: " + mob.getRemovalReason());
+            helper.assertTrue(
+                mob.isWithinHome(),
+                "still " + (int) mob.position().distanceTo(home) + " blocks from its anchor");
+        });
     }
 
     public static void anchorSurvivesASave(GameTestHelper helper) {
@@ -49,6 +52,7 @@ public final class AbominationAnchorTests {
         AbominationEntity mob = WildscapesEntities.ABOMINATION.create(level, EntitySpawnReason.STRUCTURE);
         mob.snapTo(pos.getX() + 0.5D, pos.getY(), pos.getZ() + 0.5D, 0.0F, 0.0F);
         mob.finalizeSpawn(level, level.getCurrentDifficultyAt(pos), EntitySpawnReason.STRUCTURE, null);
+        mob.setPersistenceRequired();
         level.addFreshEntity(mob);
         return mob;
     }
