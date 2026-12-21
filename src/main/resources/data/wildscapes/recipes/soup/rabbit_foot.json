@@ -1,0 +1,9 @@
+{
+  "type": "wildscapes:soup_ingredient",
+  "ingredient": {
+    "item": "minecraft:rabbit_foot"
+  },
+  "effect": "minecraft:jump_boost",
+  "duration": 300,
+  "max_level": 2
+}

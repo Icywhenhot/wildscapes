@@ -1,0 +1,9 @@
+{
+  "type": "wildscapes:soup_ingredient",
+  "ingredient": {
+    "item": "minecraft:blaze_powder"
+  },
+  "effect": "minecraft:strength",
+  "duration": 300,
+  "max_level": 2
+}

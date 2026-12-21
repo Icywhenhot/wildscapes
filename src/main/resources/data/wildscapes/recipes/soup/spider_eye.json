@@ -1,0 +1,9 @@
+{
+  "type": "wildscapes:soup_ingredient",
+  "ingredient": {
+    "item": "minecraft:spider_eye"
+  },
+  "effect": "minecraft:poison",
+  "duration": 160,
+  "max_level": 2
+}

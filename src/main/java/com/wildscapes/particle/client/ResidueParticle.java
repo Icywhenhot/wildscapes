@@ -1,5 +1,6 @@
 package com.wildscapes.particle.client;
 
+import com.wildscapes.particle.WildscapesParticles;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
@@ -12,6 +13,7 @@ import net.minecraft.core.particles.SimpleParticleType;
 public class ResidueParticle extends TextureSheetParticle {
     private final SpriteSet sprites;
     private final int frames;
+    private boolean glowing;
 
     protected ResidueParticle(ClientLevel level, double x, double y, double z, double xd, double yd, double zd,
             SpriteSet sprites, int life, float size, float drag, float lift) {
@@ -40,6 +42,11 @@ public class ResidueParticle extends TextureSheetParticle {
             }
         }
         return n;
+    }
+
+    @Override
+    public int getLightColor(float partialTick) {
+        return glowing ? 0xF000F0 : super.getLightColor(partialTick);
     }
 
     private void frame() {
@@ -79,7 +86,12 @@ public class ResidueParticle extends TextureSheetParticle {
         @Override
         public Particle createParticle(SimpleParticleType type, ClientLevel level, double x, double y, double z,
                 double xd, double yd, double zd) {
-            return new ResidueParticle(level, x, y, z, xd, yd, zd, sprites, life, size, drag, lift);
+            var particle = new ResidueParticle(level, x, y, z, xd, yd, zd, sprites, life, size, drag, lift);
+            particle.glowing = type == WildscapesParticles.EMPOWERED_SOUL.get() || type == WildscapesParticles.EMPOWERED_WISP.get()
+                    || type == WildscapesParticles.EMPOWERED_RING.get() || type == WildscapesParticles.SOUL_MOTE.get()
+                    || type == WildscapesParticles.CAULDRON_SWIRL.get() || type == WildscapesParticles.CAULDRON_REWARD.get()
+                    || type == WildscapesParticles.LOST_SOUL.get() || type == WildscapesParticles.SOUL_HARVEST_SPARK.get();
+            return particle;
         }
     }
 }

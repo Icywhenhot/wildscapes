@@ -1,0 +1,9 @@
+{
+  "type": "wildscapes:soup_ingredient",
+  "ingredient": {
+    "item": "minecraft:ghast_tear"
+  },
+  "effect": "minecraft:regeneration",
+  "duration": 300,
+  "max_level": 2
+}

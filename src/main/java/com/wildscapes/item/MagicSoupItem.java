@@ -28,20 +28,20 @@ public class MagicSoupItem extends BowlFoodItem {
         ItemStack result = super.finishUsingItem(stack, level, entity);
         if (!level.isClientSide) {
             for (MobEffectInstance effect : soup.effects()) {
-                entity.addEffect(stackOnto(entity.getEffect(effect.getEffect()), effect));
+                entity.addEffect(stackOnto(level, entity.getEffect(effect.getEffect()), effect));
             }
         }
         return result;
     }
 
-    private static MobEffectInstance stackOnto(MobEffectInstance current, MobEffectInstance added) {
+    private static MobEffectInstance stackOnto(Level level, MobEffectInstance current, MobEffectInstance added) {
         if (current == null || added.getEffect().isInstantenous()) {
             return new MobEffectInstance(added);
         }
 
         int amplifier = Math.max(current.getAmplifier(),
                 Math.min(current.getAmplifier() + added.getAmplifier() + 1,
-                        CauldronSoups.maxAmplifier(added.getEffect())));
+                        CauldronSoups.maxAmplifier(level, added.getEffect())));
         int duration = Math.max(current.getDuration(), added.getDuration());
         return new MobEffectInstance(added.getEffect(), duration, amplifier,
                 added.isAmbient(), added.isVisible(), added.showIcon());

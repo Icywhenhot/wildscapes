@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "hanging=false": {
+      "model": "wildscapes:block/voidfire_lantern"
+    },
+    "hanging=true": {
+      "model": "wildscapes:block/voidfire_lantern_hanging"
+    }
+  }
+}

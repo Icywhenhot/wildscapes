@@ -20,6 +20,39 @@ run `./gradlew build` (or `.\gradlew.bat build` on Windows). The release JAR is
 - `src/main/resources/assets/wildscapes/` — models, blockstates, textures, lang
 - `src/main/resources/data/wildscapes/` — recipes, loot tables, tags, tree feature
 
+## Cauldron recipes
+
+Data packs can add recipes for the boiling cauldron in `data/<namespace>/recipes/`. They show up in JEI.
+
+A brew turns one to three ingredients, added in any order, into any item:
+
+```json
+{
+  "type": "wildscapes:cauldron_brewing",
+  "base": { "item": "minecraft:nether_wart" },
+  "ingredients": [{ "item": "minecraft:amethyst_shard" }, { "item": "minecraft:ghast_tear" }],
+  "container": { "item": "minecraft:glass_bottle" },
+  "time": 600,
+  "result": { "item": "minecraft:experience_bottle" }
+}
+```
+
+`base` goes into the boiling water first and defaults to nether wart. `time` is the ticks each stir takes and defaults to 600. Leave out `container` to scoop with an empty hand. A full cauldron gives three results.
+
+A soup ingredient adds an effect to magic soup:
+
+```json
+{
+  "type": "wildscapes:soup_ingredient",
+  "ingredient": { "item": "minecraft:sugar" },
+  "effect": "minecraft:speed",
+  "duration": 300,
+  "max_level": 2
+}
+```
+
+The built-in ones are in `data/wildscapes/recipes/soup/` and can be overridden.
+
 ## Credits
 
 Goozt, for Block/item models and textures, created in Blockbench.

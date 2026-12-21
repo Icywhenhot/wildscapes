@@ -8,6 +8,7 @@ import com.wildscapes.block.MossCarpetSwap;
 import com.wildscapes.block.MudBrickBlocks;
 import com.wildscapes.block.MudBrickDyeing;
 import com.wildscapes.block.WildscapesBlocks;
+import com.wildscapes.recipe.WildscapesRecipes;
 import com.wildscapes.block.entity.WildscapesBlockEntities;
 import com.wildscapes.effect.MirageSync;
 import com.wildscapes.effect.Intangibility;
@@ -117,6 +118,10 @@ public class Wildscapes {
                         output.accept(WildscapesBlocks.LUMINOUS_MUSHROOM.get());
                         output.accept(WildscapesBlocks.BONFIRE.get());
                         output.accept(WildscapesBlocks.SOUL_BONFIRE.get());
+                        output.accept(WildscapesBlocks.VOIDFIRE_BONFIRE.get());
+                        output.accept(WildscapesBlocks.VOIDFIRE_TORCH.get());
+                        output.accept(WildscapesBlocks.VOIDFIRE_LANTERN.get());
+                        output.accept(WildscapesBlocks.VOIDFIRE_CAMPFIRE.get());
                         output.accept(WildscapesBlocks.CAULDRON_OF_SOULS.get());
                         output.accept(WildscapesBlocks.SUMMONING_BONFIRE.get());
                         output.accept(MudBrickBlocks.CHISELED_MUD_BRICKS.get());
@@ -203,6 +208,7 @@ public class Wildscapes {
             WildscapesClient.registerConfigScreen(context);
         }
         WildscapesBlocks.register(modEventBus);
+        WildscapesRecipes.register(modEventBus);
         WildscapesBlockEntities.register(modEventBus);
         WildscapesItems.register(modEventBus);
         WildscapesDecorations.register(modEventBus);

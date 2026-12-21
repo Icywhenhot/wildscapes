@@ -3,18 +3,27 @@ package com.wildscapes.block.entity;
 import java.util.ArrayList;
 import java.util.List;
 
-import javax.annotation.Nullable;
+import org.jetbrains.annotations.Nullable;
 
+import com.google.gson.JsonParseException;
+import com.google.gson.JsonParser;
 import com.wildscapes.block.CauldronSoups;
+import com.wildscapes.block.CauldronSwap;
 import com.wildscapes.block.WildscapesCauldronBlock;
 import com.wildscapes.item.SoupContents;
 import com.wildscapes.item.WildscapesItems;
 import com.wildscapes.particle.WildscapesParticles;
+import com.wildscapes.recipe.CauldronBrewRecipe;
+import com.wildscapes.recipe.CauldronInput;
+import com.wildscapes.recipe.SoupIngredientRecipe;
 import com.wildscapes.sound.WildscapesSounds;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
@@ -24,8 +33,10 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.Items;
 import com.wildscapes.item.StoredPotion;
+import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
@@ -40,12 +51,20 @@ public class CauldronBlockEntity extends BlockEntity {
 
     public static final int MAX_LEVEL = 3;
 
+
     private Contents contents = Contents.EMPTY;
     private int fillLevel;
 
     private int dyeColor = -1;
     private StoredPotion potion = StoredPotion.EMPTY;
     private boolean hasSoupBase;
+
+    private ItemStack base = ItemStack.EMPTY;
+    private final List<ItemStack> added = new ArrayList<>();
+    private boolean offMenu;
+    private ItemStack brewed = ItemStack.EMPTY;
+    @Nullable
+    private Ingredient brewVessel;
 
     private boolean cooled;
     private final List<MobEffectInstance> soupEffects = new ArrayList<>();
@@ -82,7 +101,7 @@ public class CauldronBlockEntity extends BlockEntity {
             }
         }
 
-        if (heat && be.contents == Contents.BREW && !be.soupEffects.isEmpty()
+        if (heat && (be.hasFinishedSoup() || be.hasFinishedBrew())
                 && be.pendingIngredient.isEmpty() && be.mixTicks == 0) {
             if (++be.ambientTimer >= 40) {
                 be.ambientTimer = 0;
@@ -144,16 +163,25 @@ public class CauldronBlockEntity extends BlockEntity {
     }
 
     private void finishMixing(ServerLevel level, BlockPos pos) {
-        MobEffect effect = pendingIngredient.isEmpty()
-                ? null : CauldronSoups.effectOf(pendingIngredient.getItem());
-        if (effect != null) {
-            int existing = indexOfEffect(effect);
-            if (existing >= 0) {
-                soupEffects.set(existing,
-                        CauldronSoups.instanceOf(effect, soupEffects.get(existing).getAmplifier() + 1));
-            } else if (soupEffects.size() < CauldronSoups.MAX_EFFECTS) {
-                soupEffects.add(CauldronSoups.instanceOf(effect, 0));
+        if (!pendingIngredient.isEmpty()) {
+            boolean known = tracked();
+            CauldronInput pot = potWith(pendingIngredient);
+            SoupIngredientRecipe soup = soupWith(pendingIngredient);
+            if (soup == null) {
+                offMenu = true;
+                soupEffects.clear();
+            } else {
+                int existing = indexOfEffect(soup.effect());
+                if (existing >= 0) {
+                    soupEffects.set(existing, soup.instance(soupEffects.get(existing).getAmplifier() + 1));
+                } else {
+                    soupEffects.add(soup.instance(0));
+                }
             }
+            added.add(pendingIngredient);
+            CauldronBrewRecipe brew = known ? CauldronSoups.brewFor(level, pot).orElse(null) : null;
+            brewed = brew == null ? ItemStack.EMPTY : brew.assemble(pot, level.registryAccess());
+            brewVessel = brew == null ? null : brew.container().orElse(null);
         }
         pendingIngredient = ItemStack.EMPTY;
         level.playSound(null, pos, WildscapesSounds.CAULDRON_SOUP_DONE.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -164,7 +192,7 @@ public class CauldronBlockEntity extends BlockEntity {
     }
 
     private void tryRevert(Level level, BlockPos pos, boolean heat) {
-        if (heat) {
+        if (heat && CauldronSwap.enabled()) {
             return;
         }
         boolean plainWater = contents == Contents.WATER && dyeColor == -1;
@@ -231,7 +259,10 @@ public class CauldronBlockEntity extends BlockEntity {
         return taken;
     }
 
-    public void startSoupBase() {
+    public void startSoupBase(ItemStack stack) {
+        clearBrew();
+        base = stack.copy();
+        base.setCount(1);
         contents = Contents.BREW;
         hasSoupBase = true;
         dyeColor = -1;
@@ -243,7 +274,8 @@ public class CauldronBlockEntity extends BlockEntity {
         if (!canAcceptIngredient(stack)) {
             return false;
         }
-        pendingIngredient = stack.copyWithCount(1);
+        pendingIngredient = stack.copy();
+        pendingIngredient.setCount(1);
         sync();
         return true;
     }
@@ -252,7 +284,7 @@ public class CauldronBlockEntity extends BlockEntity {
         if (cooled || pendingIngredient.isEmpty() || mixTicks > 0) {
             return;
         }
-        mixTicks = MIX_DURATION;
+        mixTicks = stirTime();
         sync();
     }
 
@@ -266,6 +298,15 @@ public class CauldronBlockEntity extends BlockEntity {
         return bowl;
     }
 
+    public ItemStack scoopBrew() {
+        ItemStack out = brewed.copy();
+        if (--fillLevel <= 0) {
+            reset();
+        }
+        sync();
+        return out;
+    }
+
     public void reset() {
         contents = Contents.EMPTY;
         fillLevel = 0;
@@ -277,6 +318,11 @@ public class CauldronBlockEntity extends BlockEntity {
 
     private void clearBrew() {
         hasSoupBase = false;
+        base = ItemStack.EMPTY;
+        added.clear();
+        offMenu = false;
+        brewed = ItemStack.EMPTY;
+        brewVessel = null;
         cooled = false;
         soupEffects.clear();
         pendingIngredient = ItemStack.EMPTY;
@@ -295,7 +341,7 @@ public class CauldronBlockEntity extends BlockEntity {
             Block.popResource(level, pos.above(), pendingIngredient);
             pendingIngredient = ItemStack.EMPTY;
         }
-        if (soupEffects.isEmpty()) {
+        if (soupEffects.isEmpty() && brewed.isEmpty()) {
             contents = fillLevel > 0 ? Contents.WATER : Contents.EMPTY;
             dyeColor = -1;
             clearBrew();
@@ -331,14 +377,46 @@ public class CauldronBlockEntity extends BlockEntity {
         if (!isBrewing()) {
             return false;
         }
-        MobEffect effect = CauldronSoups.effectOf(stack.getItem());
-        if (effect == null) {
-            return false;
+        return soupWith(stack) != null
+                || tracked() && CauldronSoups.brewStartingWith(level, potWith(stack)).isPresent();
+    }
+
+    @Nullable
+    private SoupIngredientRecipe soupWith(ItemStack stack) {
+        if (offMenu || !base.is(CauldronSoups.BASE_INGREDIENT)) {
+            return null;
         }
-        int existing = indexOfEffect(effect);
-        return existing < 0
+        SoupIngredientRecipe soup = CauldronSoups.soupFor(level, stack).orElse(null);
+        if (soup == null) {
+            return null;
+        }
+        int existing = indexOfEffect(soup.effect());
+        boolean room = existing < 0
                 ? soupEffects.size() < CauldronSoups.MAX_EFFECTS
-                : soupEffects.get(existing).getAmplifier() < CauldronSoups.maxAmplifier(effect);
+                : soupEffects.get(existing).getAmplifier() < soup.maxLevel() - 1;
+        return room ? soup : null;
+    }
+
+    private CauldronInput potWith(ItemStack stack) {
+        List<ItemStack> all = new ArrayList<>(added);
+        all.add(stack);
+        return new CauldronInput(base, all);
+    }
+
+    private boolean tracked() {
+        return added.size() >= soupEffects.size();
+    }
+
+    private int stirTime() {
+        if (!tracked()) {
+            return MIX_DURATION;
+        }
+        CauldronInput pot = potWith(pendingIngredient);
+        var brew = CauldronSoups.brewFor(level, pot);
+        if (brew.isEmpty() && soupWith(pendingIngredient) == null) {
+            brew = CauldronSoups.brewStartingWith(level, pot);
+        }
+        return brew.map(CauldronBrewRecipe::time).orElse(MIX_DURATION);
     }
 
     public boolean isCooled() {
@@ -366,7 +444,16 @@ public class CauldronBlockEntity extends BlockEntity {
     }
 
     public boolean hasFinishedSoup() {
-        return contents == Contents.BREW && !soupEffects.isEmpty();
+        return contents == Contents.BREW && !soupEffects.isEmpty() && brewed.isEmpty();
+    }
+
+    public boolean hasFinishedBrew() {
+        return contents == Contents.BREW && !brewed.isEmpty();
+    }
+
+    public boolean canScoopBrew(ItemStack held) {
+        return hasFinishedBrew() && mixTicks == 0 && pendingIngredient.isEmpty()
+                && (brewVessel == null ? held.isEmpty() : brewVessel.test(held));
     }
 
     public ItemStack getPendingIngredient() {
@@ -430,7 +517,24 @@ public class CauldronBlockEntity extends BlockEntity {
             tag.put("Potion", potion.save());
         }
         if (!pendingIngredient.isEmpty()) {
-            tag.putString("Pending", pendingIngredient.getItem().builtInRegistryHolder().key().location().toString());
+            tag.put("Pending", pendingIngredient.save(new CompoundTag()));
+        }
+        if (!base.isEmpty()) {
+            tag.put("Base", base.save(new CompoundTag()));
+        }
+        if (!added.isEmpty()) {
+            ListTag items = new ListTag();
+            for (ItemStack stack : added) {
+                items.add(stack.save(new CompoundTag()));
+            }
+            tag.put("Added", items);
+        }
+        tag.putBoolean("OffMenu", offMenu);
+        if (!brewed.isEmpty()) {
+            tag.put("Brewed", brewed.save(new CompoundTag()));
+        }
+        if (brewVessel != null) {
+            tag.putString("BrewVessel", brewVessel.toJson().toString());
         }
         if (!soupEffects.isEmpty()) {
             tag.put("Effects", new SoupContents(soupEffects).save());
@@ -440,7 +544,7 @@ public class CauldronBlockEntity extends BlockEntity {
     @Override
     public void load(CompoundTag tag) {
         super.load(tag);
-        contents = Contents.values()[tag.getByte("Contents")];
+        contents = Contents.values()[Math.max(0, Math.min(tag.getByte("Contents"), Contents.values().length - 1))];
         fillLevel = tag.getByte("Level");
         dyeColor = tag.getInt("DyeColor");
         hasSoupBase = tag.getBoolean("HasBase");
@@ -449,10 +553,30 @@ public class CauldronBlockEntity extends BlockEntity {
         potion = tag.contains("Potion")
                 ? StoredPotion.load(tag.getCompound("Potion"))
                 : StoredPotion.EMPTY;
-        pendingIngredient = tag.contains("Pending")
-                ? new ItemStack(net.minecraft.core.registries.BuiltInRegistries.ITEM
-                        .get(net.minecraft.resources.ResourceLocation.parse(tag.getString("Pending"))))
-                : ItemStack.EMPTY;
+        pendingIngredient = ItemStack.of(tag.getCompound("Pending"));
+        if (tag.contains("Pending", Tag.TAG_STRING)) {
+            ResourceLocation id = ResourceLocation.tryParse(tag.getString("Pending"));
+            if (id != null) {
+                pendingIngredient = BuiltInRegistries.ITEM.getOptional(id).map(ItemStack::new).orElse(ItemStack.EMPTY);
+            }
+        }
+        base = tag.contains("Base") ? ItemStack.of(tag.getCompound("Base"))
+                : hasSoupBase ? new ItemStack(CauldronSoups.BASE_INGREDIENT) : ItemStack.EMPTY;
+        added.clear();
+        ListTag items = tag.getList("Added", Tag.TAG_COMPOUND);
+        for (int i = 0; i < items.size(); i++) {
+            added.add(ItemStack.of(items.getCompound(i)));
+        }
+        offMenu = tag.getBoolean("OffMenu");
+        brewed = ItemStack.of(tag.getCompound("Brewed"));
+        brewVessel = null;
+        if (tag.contains("BrewVessel", Tag.TAG_STRING)) {
+            try {
+                brewVessel = Ingredient.fromJson(JsonParser.parseString(tag.getString("BrewVessel")), false);
+            } catch (JsonParseException ex) {
+                brewVessel = Ingredient.EMPTY;
+            }
+        }
         soupEffects.clear();
         if (tag.contains("Effects")) {
             soupEffects.addAll(SoupContents.load(tag.getList("Effects", Tag.TAG_COMPOUND)).effects());

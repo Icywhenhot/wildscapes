@@ -1,0 +1,9 @@
+{
+  "type": "wildscapes:soup_ingredient",
+  "ingredient": {
+    "item": "minecraft:pufferfish"
+  },
+  "effect": "minecraft:water_breathing",
+  "duration": 300,
+  "max_level": 1
+}

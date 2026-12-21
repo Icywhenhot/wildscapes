@@ -1,0 +1,9 @@
+{
+  "type": "wildscapes:soup_ingredient",
+  "ingredient": {
+    "item": "minecraft:glistering_melon_slice"
+  },
+  "effect": "minecraft:instant_health",
+  "duration": 300,
+  "max_level": 2
+}

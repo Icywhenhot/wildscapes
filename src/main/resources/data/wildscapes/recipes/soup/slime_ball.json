@@ -1,0 +1,9 @@
+{
+  "type": "wildscapes:soup_ingredient",
+  "ingredient": {
+    "item": "minecraft:slime_ball"
+  },
+  "effect": "minecraft:slowness",
+  "duration": 160,
+  "max_level": 2
+}

@@ -1,16 +1,20 @@
 package com.wildscapes.block;
 
 import java.util.List;
-import java.util.Map;
-import java.util.Set;
+import java.util.Optional;
 
-import javax.annotation.Nullable;
+import com.wildscapes.recipe.CauldronBrewRecipe;
+import com.wildscapes.recipe.CauldronInput;
+import com.wildscapes.recipe.SoupIngredientRecipe;
+import com.wildscapes.recipe.WildscapesRecipes;
 
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.level.Level;
 
 public final class CauldronSoups {
     private CauldronSoups() {}
@@ -19,58 +23,36 @@ public final class CauldronSoups {
 
     public static final int MAX_EFFECTS = 3;
 
-    public static final int EFFECT_DURATION = 300;
-
-    public static final int SHORT_DURATION = 160;
-
-    private static final Map<Item, MobEffect> EFFECTS = Map.ofEntries(
-            Map.entry(Items.SUGAR, MobEffects.MOVEMENT_SPEED),
-            Map.entry(Items.RABBIT_FOOT, MobEffects.JUMP),
-            Map.entry(Items.BLAZE_POWDER, MobEffects.DAMAGE_BOOST),
-            Map.entry(Items.GLISTERING_MELON_SLICE, MobEffects.HEAL),
-            Map.entry(Items.SPIDER_EYE, MobEffects.POISON),
-            Map.entry(Items.GHAST_TEAR, MobEffects.REGENERATION),
-            Map.entry(Items.MAGMA_CREAM, MobEffects.FIRE_RESISTANCE),
-            Map.entry(Items.PUFFERFISH, MobEffects.WATER_BREATHING),
-            Map.entry(Items.GOLDEN_CARROT, MobEffects.NIGHT_VISION),
-            Map.entry(Items.PHANTOM_MEMBRANE, MobEffects.SLOW_FALLING),
-            Map.entry(Items.FERMENTED_SPIDER_EYE, MobEffects.WEAKNESS),
-            Map.entry(Items.SLIME_BALL, MobEffects.MOVEMENT_SLOWDOWN),
-            Map.entry(Items.GLOWSTONE_DUST, MobEffects.GLOWING));
-
-    private static final Set<MobEffect> STACKABLE = Set.of(
-            MobEffects.MOVEMENT_SPEED,
-            MobEffects.JUMP,
-            MobEffects.DAMAGE_BOOST,
-            MobEffects.HEAL,
-            MobEffects.POISON,
-            MobEffects.REGENERATION,
-            MobEffects.MOVEMENT_SLOWDOWN);
-
-    public static boolean isEffectIngredient(Item item) {
-        return EFFECTS.containsKey(item);
+    public static Optional<SoupIngredientRecipe> soupFor(Level level, ItemStack stack) {
+        return WildscapesRecipes.byType(level, WildscapesRecipes.SOUP_INGREDIENT.get()).stream()
+                .filter(soup -> soup.matches(new SimpleContainer(stack), level)).findFirst();
     }
 
-    @Nullable
-    public static MobEffect effectOf(Item item) {
-        return EFFECTS.get(item);
+    public static Optional<CauldronBrewRecipe> brewFor(Level level, CauldronInput input) {
+        return WildscapesRecipes.byType(level, WildscapesRecipes.CAULDRON_BREWING.get()).stream()
+                .filter(brew -> brew.matches(input, level)).findFirst();
     }
 
-    public static int maxAmplifier(MobEffect effect) {
-        return STACKABLE.contains(effect) ? 1 : 0;
+    public static Optional<CauldronBrewRecipe> brewStartingWith(Level level, CauldronInput input) {
+        return WildscapesRecipes.byType(level, WildscapesRecipes.CAULDRON_BREWING.get()).stream()
+                .filter(brew -> brew.leadsHere(input)).findFirst();
     }
 
-    @Nullable
-    public static MobEffectInstance effectFor(Item item) {
-        MobEffect effect = EFFECTS.get(item);
-        return effect == null ? null : instanceOf(effect, 0);
+    public static boolean isBase(Level level, ItemStack stack) {
+        return stack.is(BASE_INGREDIENT) || WildscapesRecipes.byType(level, WildscapesRecipes.CAULDRON_BREWING.get())
+                .stream().anyMatch(brew -> brew.base().test(stack));
     }
 
-    public static MobEffectInstance instanceOf(MobEffect effect, int amplifier) {
-        boolean harmful = effect == MobEffects.POISON || effect == MobEffects.WEAKNESS
-                || effect == MobEffects.MOVEMENT_SLOWDOWN;
-        int duration = effect.isInstantenous() ? 1 : (harmful ? SHORT_DURATION : EFFECT_DURATION);
-        return new MobEffectInstance(effect, duration, Math.min(amplifier, maxAmplifier(effect)));
+    public static boolean isIngredient(Level level, ItemStack stack) {
+        return soupFor(level, stack).isPresent()
+                || WildscapesRecipes.byType(level, WildscapesRecipes.CAULDRON_BREWING.get()).stream()
+                        .anyMatch(brew -> brew.ingredients().stream().anyMatch(i -> i.test(stack)));
+    }
+
+    public static int maxAmplifier(Level level, MobEffect effect) {
+        return WildscapesRecipes.byType(level, WildscapesRecipes.SOUP_INGREDIENT.get()).stream()
+                .filter(soup -> soup.effect().equals(effect))
+                .mapToInt(soup -> soup.maxLevel() - 1).max().orElse(0);
     }
 
     public static int colorOf(List<MobEffectInstance> effects) {

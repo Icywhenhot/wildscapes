@@ -2,6 +2,9 @@ package com.wildscapes.block;
 
 import java.util.function.Consumer;
 
+import com.wildscapes.WildscapesConfig;
+import net.minecraftforge.fml.ModList;
+
 import com.wildscapes.block.entity.CauldronBlockEntity;
 
 import net.minecraft.core.BlockPos;
@@ -22,8 +25,16 @@ import net.minecraftforge.event.level.BlockEvent;
 public final class CauldronSwap {
     private CauldronSwap() {}
 
+    public static boolean enabled() {
+        return switch (WildscapesConfig.get(WildscapesConfig.CAULDRONS)) {
+            case ON -> true;
+            case OFF -> false;
+            case AUTO -> !ModList.get().isLoaded("amendments");
+        };
+    }
+
     public static void onPlace(BlockEvent.EntityPlaceEvent event) {
-        if (!(event.getLevel() instanceof Level level)) {
+        if (!enabled() || !(event.getLevel() instanceof Level level) || level.isClientSide) {
             return;
         }
         BlockPos pos = event.getPos();
@@ -40,7 +51,7 @@ public final class CauldronSwap {
     }
 
     public static void onNeighborNotify(BlockEvent.NeighborNotifyEvent event) {
-        if (!(event.getLevel() instanceof Level level)) {
+        if (!enabled() || !(event.getLevel() instanceof Level level) || level.isClientSide) {
             return;
         }
 
@@ -66,6 +77,9 @@ public final class CauldronSwap {
     }
 
     public static void onRightClick(PlayerInteractEvent.RightClickBlock event) {
+        if (!enabled() || event.getEntity().isSpectator()) {
+            return;
+        }
         Level level = event.getLevel();
         BlockPos pos = event.getPos();
         BlockState state = level.getBlockState(pos);

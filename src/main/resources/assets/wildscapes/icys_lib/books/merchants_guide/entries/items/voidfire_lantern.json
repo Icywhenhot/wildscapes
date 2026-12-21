@@ -1,0 +1,17 @@
+{
+  "sort": 20,
+  "icon": {
+    "item": "wildscapes:voidfire_lantern"
+  },
+  "recipe": [
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget",
+    "wildscapes:voidfire_torch",
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget",
+    "minecraft:iron_nugget"
+  ]
+}

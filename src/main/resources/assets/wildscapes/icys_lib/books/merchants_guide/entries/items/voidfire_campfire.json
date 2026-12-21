@@ -1,0 +1,29 @@
+{
+  "sort": 21,
+  "icon": {
+    "item": "wildscapes:voidfire_campfire"
+  },
+  "recipe": [
+    "",
+    "minecraft:stick",
+    "",
+    "minecraft:stick",
+    "minecraft:end_stone",
+    "minecraft:stick",
+    [
+      "minecraft:oak_log",
+      "minecraft:spruce_log",
+      "wildscapes:cypress_log"
+    ],
+    [
+      "minecraft:oak_log",
+      "minecraft:spruce_log",
+      "wildscapes:cypress_log"
+    ],
+    [
+      "minecraft:oak_log",
+      "minecraft:spruce_log",
+      "wildscapes:cypress_log"
+    ]
+  ]
+}

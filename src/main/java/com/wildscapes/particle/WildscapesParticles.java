@@ -16,6 +16,18 @@ public final class WildscapesParticles {
     public static final DeferredRegister<ParticleType<?>> PARTICLE_TYPES =
             DeferredRegister.create(Registries.PARTICLE_TYPE, Wildscapes.MODID);
 
+    public static final SimpleParticleType VOID_FLAME = new SimpleParticleType(false);
+
+    static {
+        PARTICLE_TYPES.register("void_flame", () -> VOID_FLAME);
+    }
+
+    public static final RegistryObject<SimpleParticleType> SOUL_VAPOR =
+            PARTICLE_TYPES.register("soul_vapor", () -> new SimpleParticleType(false));
+
+    public static final RegistryObject<SimpleParticleType> SOUL_GLINT =
+            PARTICLE_TYPES.register("soul_glint", () -> new SimpleParticleType(false));
+
     public static final RegistryObject<SimpleParticleType> MULTI_JUMP =
             PARTICLE_TYPES.register("multi_jump", () -> new SimpleParticleType(true));
 

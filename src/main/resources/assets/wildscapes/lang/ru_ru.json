@@ -1,10 +1,8 @@
 {
   "modmenu.nameTranslation.wildscapes": "Диколесье",
   "modmenu.descriptionTranslation.wildscapes": "Переделываем каждый биом — по одному обновлению за раз!",
-
   "itemGroup.wildscapes": "Диколесье",
   "filled_map.wildscapes.witch_camp": "Карта ведьминого стана",
-
   "block.wildscapes.cypress_log": "Бревно кипариса",
   "block.wildscapes.stripped_cypress_log": "Обтёсанное бревно кипариса",
   "block.wildscapes.cypress_wood": "Древесина кипариса",
@@ -26,7 +24,6 @@
   "block.wildscapes.cypress_wall_hanging_sign": "Кипарисовая настенная подвесная табличка",
   "item.wildscapes.cypress_boat": "Кипарисовая лодка",
   "item.wildscapes.cypress_chest_boat": "Кипарисовая грузовая лодка",
-
   "block.wildscapes.duckweed": "Ряска",
   "block.wildscapes.rushes": "Ситник",
   "block.wildscapes.short_rushes": "Низкий ситник",
@@ -40,27 +37,22 @@
   "block.wildscapes.cauldron": "Котёл",
   "block.wildscapes.moss_carpet": "Моховой ковёр",
   "block.wildscapes.hanging_moss": "Свисающий мох",
-
   "entity.wildscapes.abomination": "Ведьминское отродье",
   "entity.wildscapes.residue_cloud": "Ведьмин осадок",
   "entity.wildscapes.mirelash_hook": "Крюк топехлыста",
   "entity.wildscapes.incendiary_bottle": "Зажигательная бутыль",
-
   "effect.wildscapes.mirage": "Мираж",
   "effect.wildscapes.slimebound": "Слизистые путы",
   "effect.wildscapes.intangibility": "Неосязаемость",
   "effect.wildscapes.gnashing": "Лязг",
   "effect.wildscapes.incendiary": "Воспламенение",
   "effect.wildscapes.soul_harvest": "Жатва душ",
-
   "event.wildscapes.soul_harvest": "Душежор",
   "event.wildscapes.soul_harvest.victory": "Душежор — победа",
   "event.wildscapes.soul_harvest.defeat": "Душежор — поражение",
-
   "commands.wildscapes.ritual.started": "Ведьмы собираются на ритуал",
   "commands.wildscapes.ritual.busy": "Здесь уже идёт ритуал",
   "commands.wildscapes.ritual.failed": "Не удалось начать ритуал",
-
   "item.minecraft.potion.effect.mirage": "Зелье миража",
   "item.minecraft.splash_potion.effect.mirage": "Взрывное зелье миража",
   "item.minecraft.lingering_potion.effect.mirage": "Туманное зелье миража",
@@ -77,7 +69,6 @@
   "item.minecraft.splash_potion.effect.incendiary": "Взрывное зелье воспламенения",
   "item.minecraft.lingering_potion.effect.incendiary": "Туманное зелье воспламенения",
   "item.minecraft.tipped_arrow.effect.incendiary": "Зажигательная стрела",
-
   "item.wildscapes.abomination_spawn_egg": "Яйцо призыва ведьминского отродья",
   "item.wildscapes.illusioner_spawn_egg": "Яйцо призыва иллюзиониста",
   "item.wildscapes.frog_legs": "Лягушачьи лапки",
@@ -91,17 +82,14 @@
   "item.wildscapes.mirelash": "Топехлыст",
   "item.wildscapes.illusionist_necklace": "Ожерелье иллюзиониста",
   "item.wildscapes.incendiary_bottle": "Зажигательная бутыль",
-
   "enchantment.wildscapes.elasticity": "Упругость",
   "enchantment.wildscapes.slime_snare": "Слизистый силок",
   "enchantment.wildscapes.multi_jump": "Многократный прыжок",
   "enchantment.wildscapes.empowered_jump": "Усиленный прыжок",
-
   "painting.wildscapes.abomination.title": "Отродье",
   "painting.wildscapes.abomination.author": "Icy",
   "painting.wildscapes.swamp_night.title": "Болотная ночь",
   "painting.wildscapes.swamp_night.author": "Icy",
-
   "subtitles.wildscapes.cauldron.boil": "Котёл бурлит",
   "subtitles.wildscapes.cauldron.add": "Ингредиент плюхается в котёл",
   "subtitles.wildscapes.cauldron.mix": "Котёл перемешивают",
@@ -128,7 +116,6 @@
   "subtitles.wildscapes.empowered_jump.launch": "Усиленный прыжок совершён",
   "subtitles.wildscapes.empowered_jump.ready": "Прыжок полностью заряжен",
   "subtitles.wildscapes.multi_jump": "Прыжок в воздухе",
-
   "block.wildscapes.chiseled_mud_bricks": "Резные грязевые кирпичи",
   "block.wildscapes.white_mud_bricks": "Белые грязевые кирпичи",
   "block.wildscapes.chiseled_white_mud_bricks": "Резные белые грязевые кирпичи",
@@ -210,7 +197,6 @@
   "block.wildscapes.black_mud_brick_stairs": "Ступеньки из чёрного грязевого кирпича",
   "block.wildscapes.black_mud_brick_slab": "Плита из чёрного грязевого кирпича",
   "block.wildscapes.black_mud_brick_wall": "Ограда из чёрного грязевого кирпича",
-
   "item.wildscapes.spell_armor_trim_smithing_template": "Кузнечный шаблон отделки «Заклятие»",
   "trim_pattern.wildscapes.spell": "Отделка брони «Заклятие»",
   "item.wildscapes.viscose_armor_trim_smithing_template": "Кузнечный шаблон отделки «Вязкость»",
@@ -219,7 +205,6 @@
   "item.wildscapes.slime_banner_pattern.desc": "Слизень",
   "item.wildscapes.spirit_banner_pattern": "Узор знамени",
   "item.wildscapes.spirit_banner_pattern.desc": "Дух",
-
   "block.wildscapes.banner.slime.white": "Белый слизень",
   "block.wildscapes.banner.slime.orange": "Оранжевый слизень",
   "block.wildscapes.banner.slime.magenta": "Пурпурный слизень",
@@ -236,7 +221,6 @@
   "block.wildscapes.banner.slime.green": "Зелёный слизень",
   "block.wildscapes.banner.slime.red": "Красный слизень",
   "block.wildscapes.banner.slime.black": "Чёрный слизень",
-
   "block.wildscapes.banner.spirit.white": "Белый дух",
   "block.wildscapes.banner.spirit.orange": "Оранжевый дух",
   "block.wildscapes.banner.spirit.magenta": "Пурпурный дух",
@@ -253,14 +237,12 @@
   "block.wildscapes.banner.spirit.green": "Зелёный дух",
   "block.wildscapes.banner.spirit.red": "Красный дух",
   "block.wildscapes.banner.spirit.black": "Чёрный дух",
-
   "advancements.wildscapes.cooking_is_my_passion.title": "Кулинария — моя страсть",
   "advancements.wildscapes.cooking_is_my_passion.description": "Сварите и заберите миску волшебной похлёбки из котла",
   "advancements.wildscapes.its_time_to_harvest.title": "Пора собирать урожай",
   "advancements.wildscapes.its_time_to_harvest.description": "Впервые активируйте Жатву душ",
   "advancements.wildscapes.now_you_see_me_now_you_dont.title": "То видно, то нет",
   "advancements.wildscapes.now_you_see_me_now_you_dont.description": "Впервые используйте ожерелье иллюзиониста",
-
   "wildscapes.guide.biome.swamp": "Мутная вода, кипарисовые корни и утопленники, что бродят в сумерках. Берите лодку и не верьте туману.",
   "wildscapes.guide.biome.unknown": "Я туда ещё не хаживал. Спросите в другой раз.",
   "wildscapes.guide.blank": "",
@@ -294,7 +276,7 @@
   "wildscapes.guide.item.illusionist_necklace.anecdote": "Хозяин его то и дело исчезал посреди торга. Держите, присядьте — и зомби пройдут мимо.",
   "wildscapes.guide.item.incendiary_bottle.anecdote": "Не везите их рядом с ламами. Одна скатилась с моей телеги — и дорога горела до заката.",
   "wildscapes.guide.item.bonfire": "Большой костёр",
-  "wildscapes.guide.item.bonfire.anecdote": "Горит без присмотра и кипятит котёл не хуже костра. С песком душ вместо угля пламя становится синим.",
+  "wildscapes.guide.item.bonfire.anecdote": "Горит без присмотра и кипятит котёл не хуже костра. С песком душ вместо угля пламя становится синим. С эндерняком пламя становится фиолетовым.",
   "wildscapes.guide.item.pav_shroom": "Лучегриб",
   "wildscapes.guide.item.pav_shroom.anecdote": "Они светятся по берегам и вверх по стволам. Отдохните рядом с ними, когда ранены, — и раны медленно затянутся. Их кладут и в жабий суп, если рука поднимется сорвать.",
   "wildscapes.guide.item.cypress": "Кипарис",
@@ -323,7 +305,6 @@
   "wildscapes.guide.mob.illusioner.anecdote": "Пока дышит, ожерелья не отдаст. Смотрите на толпу вокруг него — половина ненастоящая.",
   "wildscapes.guide.mob.witch": "Ведьма",
   "wildscapes.guide.mob.witch.anecdote": "Она швырнёт зелье раньше, чем вы поздороваетесь. Ни разу ничего у неё не купил.",
-
   "lore.block.wildscapes.cypress_log": "Прямое бревно, пахнущее болотной водой и смолой.",
   "lore.block.wildscapes.stripped_cypress_log": "Обтёсанное бревно, гладкое и светлое.",
   "lore.block.wildscapes.cypress_wood": "Древесина кипариса, стойкая к сырости.",
@@ -384,5 +365,20 @@
   "lore.item.wildscapes.spell_armor_trim_smithing_template": "Шаблон для отделки брони узором «Заклятие».",
   "lore.item.wildscapes.viscose_armor_trim_smithing_template": "Шаблон для отделки брони узором «Вязкость».",
   "lore.item.wildscapes.slime_banner_pattern": "Узор знамени со слизнем.",
-  "lore.item.wildscapes.spirit_banner_pattern": "Узор знамени с духом."
+  "lore.item.wildscapes.spirit_banner_pattern": "Узор знамени с духом.",
+  "block.wildscapes.voidfire": "Огонь пустоты",
+  "block.wildscapes.voidfire_bonfire": "Большой костёр пустоты",
+  "block.wildscapes.voidfire_lantern": "Фонарь пустоты",
+  "block.wildscapes.voidfire_torch": "Факел пустоты",
+  "block.wildscapes.voidfire_campfire": "Костёр пустоты",
+  "wildscapes.jei.cauldron": "Варка в котле",
+  "wildscapes.jei.cauldron.base": "Сначала добавьте в кипящую воду",
+  "wildscapes.jei.cauldron.container": "Этим зачерпните готовое",
+  "wildscapes.jei.cauldron.time": "%s с на помешивание",
+  "wildscapes.guide.item.voidfire_torch": "Факел пустоты",
+  "wildscapes.guide.item.voidfire_torch.anecdote": "Из одного блока эндерняка выходит четыре факела. На пути домой ставлю по одному на каждой развилке.",
+  "wildscapes.guide.item.voidfire_lantern": "Фонарь пустоты",
+  "wildscapes.guide.item.voidfire_lantern.anecdote": "Вешаю фонарь под навесом. Ночью мою лавку легко найти по фиолетовому свету.",
+  "wildscapes.guide.item.voidfire_campfire": "Костёр пустоты",
+  "wildscapes.guide.item.voidfire_campfire.anecdote": "Подойдут любые брёвна. На фиолетовом огне отлично готовится ужин. Только смотри под ноги!"
 }

@@ -1,0 +1,20 @@
+{
+  "sort": 19,
+  "icon": {
+    "item": "wildscapes:voidfire_torch"
+  },
+  "recipe": [
+    "",
+    [
+      "minecraft:coal",
+      "minecraft:charcoal"
+    ],
+    "",
+    "",
+    "minecraft:stick",
+    "",
+    "",
+    "minecraft:end_stone",
+    ""
+  ]
+}

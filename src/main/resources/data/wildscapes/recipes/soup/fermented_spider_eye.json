@@ -1,0 +1,9 @@
+{
+  "type": "wildscapes:soup_ingredient",
+  "ingredient": {
+    "item": "minecraft:fermented_spider_eye"
+  },
+  "effect": "minecraft:weakness",
+  "duration": 160,
+  "max_level": 1
+}

@@ -1,5 +1,12 @@
 package com.wildscapes.block;
 
+import com.wildscapes.particle.WildscapesParticles;
+import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.LanternBlock;
+import net.minecraft.world.level.block.TorchBlock;
+import net.minecraft.world.level.block.WallTorchBlock;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+
 import java.util.function.Function;
 import java.util.function.Supplier;
 
@@ -11,6 +18,8 @@ import com.wildscapes.worldgen.WildscapesTreeGrowers;
 
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.StandingAndWallBlockItem;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
@@ -45,6 +54,8 @@ import net.minecraftforge.registries.DeferredRegister;
 
 public final class WildscapesBlocks {
     private WildscapesBlocks() {}
+
+    public static final TagKey<Block> SOIL = TagKey.create(Registries.BLOCK, new ResourceLocation(Wildscapes.MODID, "soil"));
 
     public static final DeferredRegister<Block> BLOCKS = DeferredRegister.create(Registries.BLOCK, Wildscapes.MODID);
 
@@ -231,6 +242,40 @@ public final class WildscapesBlocks {
                     .noOcclusion()
                     .ignitedByLava()));
 
+    public static final RegistryObject<BonfireBlock> VOIDFIRE_BONFIRE = register("voidfire_bonfire",
+            () -> new BonfireBlock(2.0F, BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_BROWN).strength(2.0F)
+                    .sound(SoundType.WOOD).lightLevel(state -> 10).noOcclusion().ignitedByLava()));
+
+    public static final RegistryObject<VoidfireBlock> VOIDFIRE = BLOCKS.register("voidfire",
+            () -> new VoidfireBlock(BlockBehaviour.Properties.of().mapColor(MapColor.COLOR_PURPLE).replaceable().noCollission()
+                    .instabreak().lightLevel(state -> 10).sound(SoundType.WOOL)
+                    .pushReaction(PushReaction.DESTROY).noLootTable()));
+
+    public static final RegistryObject<WallTorchBlock> VOIDFIRE_WALL_TORCH = BLOCKS.register("voidfire_wall_torch",
+            () -> new WallTorchBlock(torchProps(BlockBehaviour.Properties.of()), WildscapesParticles.VOID_FLAME) {
+                @Override
+                public String getDescriptionId() {
+                    return "block.wildscapes.voidfire_torch";
+                }
+            });
+
+    public static final RegistryObject<TorchBlock> VOIDFIRE_TORCH = register("voidfire_torch",
+            () -> new TorchBlock(torchProps(BlockBehaviour.Properties.of()), WildscapesParticles.VOID_FLAME) {},
+            block -> new StandingAndWallBlockItem(block, VOIDFIRE_WALL_TORCH.get(), new Item.Properties(), Direction.DOWN));
+
+    public static final RegistryObject<LanternBlock> VOIDFIRE_LANTERN = register("voidfire_lantern",
+            () -> new LanternBlock(BlockBehaviour.Properties.of().mapColor(MapColor.METAL).forceSolidOn().strength(3.5F)
+                    .sound(SoundType.LANTERN).lightLevel(state -> 10).noOcclusion().pushReaction(PushReaction.DESTROY)));
+
+    public static final RegistryObject<CampfireBlock> VOIDFIRE_CAMPFIRE = register("voidfire_campfire",
+            () -> new CampfireBlock(false, 2, BlockBehaviour.Properties.of().mapColor(MapColor.PODZOL).instrument(NoteBlockInstrument.BASS)
+                    .strength(2.0F).sound(SoundType.WOOD).lightLevel(state -> state.getValue(BlockStateProperties.LIT) ? 10 : 0)
+                    .noOcclusion().ignitedByLava()));
+
+    private static BlockBehaviour.Properties torchProps(BlockBehaviour.Properties p) {
+        return p.noCollission().instabreak().lightLevel(state -> 10).sound(SoundType.WOOD).pushReaction(PushReaction.DESTROY);
+    }
+
     public static final RegistryObject<CauldronOfSoulsBlock> CAULDRON_OF_SOULS = register("cauldron_of_souls",
             () -> new CauldronOfSoulsBlock(BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_PURPLE)
@@ -316,6 +361,9 @@ public final class WildscapesBlocks {
 
     private static void addSignBlocks(FMLCommonSetupEvent event) {
         event.enqueueWork(() -> {
+            BlockEntityType.CAMPFIRE.validBlocks = ImmutableSet.<Block>builder()
+                    .addAll(BlockEntityType.CAMPFIRE.validBlocks)
+                    .add(VOIDFIRE_CAMPFIRE.get()).build();
             BlockEntityType.SIGN.validBlocks = ImmutableSet.<Block>builder()
                     .addAll(BlockEntityType.SIGN.validBlocks)
                     .add(CYPRESS_SIGN.get(), CYPRESS_WALL_SIGN.get()).build();

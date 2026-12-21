@@ -38,6 +38,13 @@ public final class WildscapesConfig {
     public static final BooleanValue SWAMP_FOG;
     public static final DoubleValue SWAMP_FOG_STRENGTH;
     public static final EnumValue<MobModels> MOB_MODELS;
+    public static final EnumValue<Cauldrons> CAULDRONS;
+
+    public enum Cauldrons {
+        AUTO,
+        ON,
+        OFF
+    }
 
     public enum MobModels {
         AUTO,
@@ -110,6 +117,9 @@ public final class WildscapesConfig {
                 .define("frogLegDrops", true);
         b.pop();
 
+        b.push("cauldron");
+        CAULDRONS = b.defineEnum("features", Cauldrons.AUTO);
+        b.pop();
         SERVER_SPEC = b.build();
 
         ForgeConfigSpec.Builder c = new ForgeConfigSpec.Builder();

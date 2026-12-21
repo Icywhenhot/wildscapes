@@ -1,0 +1,9 @@
+{
+  "type": "wildscapes:soup_ingredient",
+  "ingredient": {
+    "item": "minecraft:sugar"
+  },
+  "effect": "minecraft:speed",
+  "duration": 300,
+  "max_level": 2
+}

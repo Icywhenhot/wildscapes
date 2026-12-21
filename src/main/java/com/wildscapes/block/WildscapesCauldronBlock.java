@@ -31,6 +31,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.EntityBlock;
 import net.minecraft.world.level.block.LayeredCauldronBlock;
 import net.minecraft.world.level.block.state.BlockState;
@@ -93,20 +94,26 @@ public class WildscapesCauldronBlock extends Block implements EntityBlock {
         CauldronBlockEntity.Contents contents = be.getContents();
         boolean boiling = state.getValue(BOILING);
 
-        if (item == CauldronSoups.BASE_INGREDIENT && boiling
-                && contents == CauldronBlockEntity.Contents.WATER && !be.hasSoupBase()) {
+        if (boiling && contents == CauldronBlockEntity.Contents.WATER && !be.hasSoupBase()
+                && CauldronSoups.isBase(level, stack)) {
             return act(level, () -> {
-                be.startSoupBase();
+                be.startSoupBase(stack);
 
                 sfx(level, pos, be, WildscapesSounds.CAULDRON_ADD_INGREDIENT.get(), stack, true);
-                consume(player, stack);
+                useUp(player, hand, stack);
+            });
+        }
+        if (be.canScoopBrew(stack)) {
+            return act(level, () -> {
+                player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, be.scoopBrew()));
+                level.playSound(null, pos, SoundEvents.BOTTLE_FILL, SoundSource.BLOCKS, 1.0F, 1.0F);
             });
         }
         if (be.canAcceptIngredient(stack)) {
             return act(level, () -> {
                 be.addIngredient(stack);
                 sfx(level, pos, be, WildscapesSounds.CAULDRON_ADD_INGREDIENT.get(), stack, false);
-                consume(player, stack);
+                useUp(player, hand, stack);
             });
         }
         if (item == WildscapesItems.LADLE.get() && be.isAwaitingStir()) {
@@ -125,7 +132,7 @@ public class WildscapesCauldronBlock extends Block implements EntityBlock {
         }
 
         if (contents == CauldronBlockEntity.Contents.BREW) {
-            return isBrewingItem(item) || isVesselItem(stack)
+            return isBrewingItem(level, stack) || isVesselItem(stack)
                     ? InteractionResult.FAIL
                     : InteractionResult.PASS;
         }
@@ -249,6 +256,15 @@ public class WildscapesCauldronBlock extends Block implements EntityBlock {
         }
     }
 
+    private static void useUp(Player player, InteractionHand hand, ItemStack stack) {
+        Item left = stack.getItem().getCraftingRemainingItem();
+        if (left == null || player.getAbilities().instabuild) {
+            consume(player, stack);
+        } else {
+            player.setItemInHand(hand, ItemUtils.createFilledResult(stack, player, new ItemStack(left)));
+        }
+    }
+
     private static void sfx(Level level, BlockPos pos, CauldronBlockEntity be,
             net.minecraft.sounds.SoundEvent sound, ItemStack ingredient, boolean base) {
         level.playSound(null, pos, sound, SoundSource.BLOCKS, 1.0F, 1.0F);
@@ -266,9 +282,9 @@ public class WildscapesCauldronBlock extends Block implements EntityBlock {
         }
     }
 
-    private static boolean isBrewingItem(Item item) {
-        return item == CauldronSoups.BASE_INGREDIENT || CauldronSoups.isEffectIngredient(item)
-                || item == WildscapesItems.LADLE.get() || item == Items.BOWL;
+    private static boolean isBrewingItem(Level level, ItemStack stack) {
+        return stack.is(WildscapesItems.LADLE.get()) || stack.is(Items.BOWL)
+                || CauldronSoups.isBase(level, stack) || CauldronSoups.isIngredient(level, stack);
     }
 
     private static boolean isVesselItem(ItemStack stack) {

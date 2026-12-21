@@ -5,6 +5,7 @@ import org.joml.Vector3f;
 
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.wildscapes.particle.SoulTrailOptions;
+import com.wildscapes.particle.WildscapesParticles;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -24,16 +25,19 @@ public class SoulTrailParticle extends TextureSheetParticle {
     private final Vec3 peak;
     private final Vec3 to;
     private final Vec3 sway;
+    private final Vec3 twist;
     private final float waves;
     private final float phase;
+    private double nextGlint = 0.15 + random.nextDouble() * 0.3;
     private Vec3 heading = new Vec3(0.0, 1.0, 0.0);
 
     protected SoulTrailParticle(ClientLevel level, double x, double y, double z, SoulTrailOptions options, SpriteSet sprites) {
         super(level, x, y, z);
         this.sprites = sprites;
         this.from = new Vec3(x, y, z);
-        this.peak = from.add((random.nextDouble() - 0.5) * 0.3, 0.7 + random.nextDouble() * 0.4,
-                (random.nextDouble() - 0.5) * 0.3);
+        double angle = random.nextDouble() * Mth.TWO_PI;
+        double radius = 0.55 + random.nextDouble() * 0.85;
+        this.peak = from.add(Math.cos(angle) * radius, 0.4 + random.nextDouble() * 1.3, Math.sin(angle) * radius);
         this.to = options.target();
         this.lifetime = Math.max(RISE + 5, options.duration());
         this.hasPhysics = false;
@@ -49,6 +53,7 @@ public class SoulTrailParticle extends TextureSheetParticle {
         double spin = random.nextDouble() * Math.PI;
         double amp = 0.5 + random.nextDouble() * 0.4;
         this.sway = side.scale(Math.cos(spin) * amp).add(lift.scale(Math.sin(spin) * amp));
+        this.twist = dir.cross(sway);
         setSprite(sprites.get(0, 4));
     }
 
@@ -65,12 +70,17 @@ public class SoulTrailParticle extends TextureSheetParticle {
     private Vec3 at(float age) {
         if (age <= RISE) {
             float t = age / RISE;
-            return from.lerp(peak, 1.0 - (1.0 - t) * (1.0 - t));
+            return from.lerp(peak, 1.0 - Math.pow(1.0 - t, 3));
         }
         float t = Math.min(1.0F, (age - RISE) / (lifetime - RISE));
         float eased = t * t * (3.0F - 2.0F * t);
-        double wave = Math.sin(t * Mth.TWO_PI * waves + phase) * Math.sin(t * Math.PI);
-        return peak.lerp(to, eased).add(sway.scale(wave));
+        double angle = t * Mth.TWO_PI * waves + phase;
+        double envelope = Math.sin(t * Math.PI);
+        double arc = Math.min(3.0, peak.distanceTo(to) * 0.16);
+        return peak.lerp(to, eased)
+                .add(0, arc * envelope * envelope, 0)
+                .add(sway.scale(Math.cos(angle) * envelope))
+                .add(twist.scale(Math.sin(angle) * envelope));
     }
 
     @Override
@@ -83,6 +93,7 @@ public class SoulTrailParticle extends TextureSheetParticle {
             return;
         }
         Vec3 p = at(age);
+        leaveGlints(p);
         Vec3 next = at(age + 1);
         Vec3 step = next.subtract(p);
         if (step.lengthSqr() > 1.0E-6) {
@@ -92,6 +103,18 @@ public class SoulTrailParticle extends TextureSheetParticle {
         setSprite(sprites.get((age / 3) % 5, 4));
         float t = (float) age / lifetime;
         alpha = t > 0.9F ? (1.0F - t) / 0.1F : 1.0F;
+    }
+
+    private void leaveGlints(Vec3 end) {
+        Vec3 start = new Vec3(xo, yo, zo);
+        double distance = start.distanceTo(end);
+        while (nextGlint < distance) {
+            Vec3 pos = start.lerp(end, nextGlint / distance);
+            level.addParticle(WildscapesParticles.SOUL_GLINT.get(), pos.x, pos.y, pos.z,
+                    random.triangle(0, 0.014), random.triangle(0.004, 0.01), random.triangle(0, 0.014));
+            nextGlint += Math.max(distance * 0.5, 0.45 + random.nextDouble() * 0.25);
+        }
+        nextGlint -= distance;
     }
 
     @Override

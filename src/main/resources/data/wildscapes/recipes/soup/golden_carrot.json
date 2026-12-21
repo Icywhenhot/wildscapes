@@ -1,0 +1,9 @@
+{
+  "type": "wildscapes:soup_ingredient",
+  "ingredient": {
+    "item": "minecraft:golden_carrot"
+  },
+  "effect": "minecraft:night_vision",
+  "duration": 300,
+  "max_level": 1
+}

@@ -1,0 +1,9 @@
+{
+  "type": "wildscapes:soup_ingredient",
+  "ingredient": {
+    "item": "minecraft:glowstone_dust"
+  },
+  "effect": "minecraft:glowing",
+  "duration": 300,
+  "max_level": 1
+}
