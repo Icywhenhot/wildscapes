@@ -29,8 +29,6 @@ public class SoulVaporParticle extends SingleQuadParticle {
             size = 0.035F + random.nextFloat() * 0.04F;
             quadSize = 0;
             friction = 0.91F;
-            gCol = 0.55F + random.nextFloat() * 0.3F;
-            bCol = 0.9F;
         } else {
             lifetime = 32 + random.nextInt(24);
             yd = 0.05 + random.nextDouble() * 0.025;

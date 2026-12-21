@@ -5,6 +5,7 @@ import org.joml.Vector3f;
 
 import net.minecraft.client.renderer.state.level.QuadParticleRenderState;
 import com.wildscapes.particle.SoulTrailOptions;
+import com.wildscapes.particle.WildscapesParticles;
 
 import net.minecraft.client.Camera;
 import net.minecraft.client.multiplayer.ClientLevel;
@@ -27,6 +28,7 @@ public class SoulTrailParticle extends SingleQuadParticle {
     private final Vec3 twist;
     private final float waves;
     private final float phase;
+    private double nextGlint = 0.15 + random.nextDouble() * 0.3;
     private Vec3 heading = new Vec3(0.0, 1.0, 0.0);
 
     protected SoulTrailParticle(ClientLevel level, double x, double y, double z, SoulTrailOptions options, SpriteSet sprites) {
@@ -90,6 +92,7 @@ public class SoulTrailParticle extends SingleQuadParticle {
             return;
         }
         Vec3 p = at(age);
+        leaveGlints(p);
         Vec3 next = at(age + 1);
         Vec3 step = next.subtract(p);
         if (step.lengthSqr() > 1.0E-6) {
@@ -99,6 +102,18 @@ public class SoulTrailParticle extends SingleQuadParticle {
         setSprite(sprites.get((age / 3) % 5, 4));
         float t = (float) age / lifetime;
         alpha = t > 0.9F ? (1.0F - t) / 0.1F : 1.0F;
+    }
+
+    private void leaveGlints(Vec3 end) {
+        Vec3 start = new Vec3(xo, yo, zo);
+        double distance = start.distanceTo(end);
+        while (nextGlint < distance) {
+            Vec3 pos = start.lerp(end, nextGlint / distance);
+            level.addParticle(WildscapesParticles.SOUL_GLINT, pos.x, pos.y, pos.z,
+                    random.triangle(0, 0.014), random.triangle(0.004, 0.01), random.triangle(0, 0.014));
+            nextGlint += Math.max(distance * 0.5, 0.45 + random.nextDouble() * 0.25);
+        }
+        nextGlint -= distance;
     }
 
     @Override
